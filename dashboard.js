@@ -209,7 +209,7 @@ const CHARTS = {};
 // DATA 
 async function fetchData() {
   try {
-    const resp = await fetch("../assets/dashboard_data.json");
+    const resp = await fetch("./dashboard_data.json");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     const rows = data.rows || data;
