@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" id="dashboard-d">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waribana</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./public/W.png" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="dashboard.js"></script>
+  </head>
+
+  <body>
+    <!-- Logo + Navigation + Indicateur -->
+    <header class="main-header">
+      <div class="header-left">
+        <img src="./public/WARIBANA repere.png" alt="Logo" class="logo" />
+      </div>
+
+      <nav class="header-center">
+        <a href="#dashboard-d">Dashboard</a>
+        <a href="#data-d">Data</a>
+        <a href="#section-ml">ML</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="indicator"></div>
+      </div>
+    </header>
+
+    <!-- KPIs -->
+
+    <div class="kpi-section">
+      <div class="title h1">
+        KPIs
+        <span class="info-kpi description"
+          >&#9432; Key Performance Indicators sont des indicateurs chiffrés
+          servant à mesurer la perfomance afin de prendre des décisions.</span
+        >
+      </div>
+      <div class="kpi-container">
+        <div class="kpi-card">
+          <div class="kpi-wrapper">
+            <div class="kpi-info">
+              <div class="kpi-title corps2">Rayon + populaire</div>
+
+              <div class="kpi-value h6">...</div>
+
+              <div class="kpi-desc description">Rayon + commandé</div>
+            </div>
+
+            <div class="kpi-graph">
+              <canvas
+                class="kpi-spark"
+                id="spark-users"
+                width="110"
+                height="60"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-wrapper">
+            <div class="kpi-info">
+              <div class="kpi-title corps2">Bio acheté</div>
+
+              <div class="kpi-value h6">%</div>
+
+              <div class="kpi-desc description">% produits bio commandés</div>
+            </div>
+
+            <div class="kpi-graph">
+              <canvas
+                class="kpi-spark"
+                id="spark-users"
+                width="110"
+                height="60"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-wrapper">
+            <div class="kpi-info">
+              <div class="kpi-title corps2">Délai commandes</div>
+
+              <div class="kpi-value h6">min</div>
+
+              <div class="kpi-desc description">
+                Délai entre deux commandes d'un client
+              </div>
+            </div>
+
+            <div class="kpi-graph">
+              <canvas
+                class="kpi-spark"
+                id="spark-users"
+                width="110"
+                height="60"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-wrapper">
+            <div class="kpi-info">
+              <div class="kpi-title corps2">Réachat</div>
+
+              <div class="kpi-value h6">4.16%</div>
+
+              <div class="kpi-desc description">Pourcentage de réachat</div>
+            </div>
+
+            <div class="kpi-graph">
+              <canvas
+                class="kpi-spark"
+                id="spark-users"
+                width="110"
+                height="60"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-section" id="data-d">
+      <div class="chart-container">
+        <div class="chart-card-lsw" id="BestSeller">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">BestSellers</div>
+              <div class="icon">
+                <img src="./public/35202532_medal_1.png" alt="medal" />
+              </div>
+            </div>
+
+            <div class="chart-card-lsw-graph"></div>
+
+            <div class="chart-card-lsw-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-xls" id="+Vendu par jour">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">Plus vendu / j</div>
+              <div class="icon">
+                <img src="./public/calendrier.png" alt="calendrier" />
+              </div>
+            </div>
+
+            <div class="chart-card-xls-graph"></div>
+
+            <div class="chart-card-xls-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-lsw" id="Departements achète le plus">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">Départ. + commandé</div>
+              <div class="icon">
+                <img src="./public/rayons.png" alt="Rayons" />
+              </div>
+            </div>
+
+            <div class="chart-card-lsw-graph"></div>
+
+            <div class="chart-card-lsw-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-lsw" id="Ajouté en 1er">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">Ajouté en 1<sup>er</sup></div>
+              <div class="icon">
+                <img src="./public/en 1er.png" alt="1er" />
+              </div>
+            </div>
+
+            <div class="chart-card-lsw-graph"></div>
+
+            <div class="chart-card-lsw-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-lsw" id="Rayons moins commandés">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">Rayons - commandés</div>
+              <div class="icon">
+                <img src="./public/low.png" alt="Last" />
+              </div>
+            </div>
+
+            <div class="chart-card-lsw-graph"></div>
+
+            <div class="chart-card-lsw-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-xls" id="Taille panier">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">Taille du panier</div>
+              <div class="icon">
+                <img src="./public/panier.png" alt="Panier" />
+              </div>
+            </div>
+
+            <div class="chart-card-xls-graph"></div>
+
+            <div class="chart-card-xls-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-xls" id="soda-sur-representes">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">Sodas sur-représentés</div>
+              <div class="icon">
+                <img src="./public/soda.png" alt="Sodas" />
+              </div>
+            </div>
+
+            <div class="chart-card-xls-graph"></div>
+
+            <div class="chart-card-xls-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-xls" id="top10-rachete">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <div class="chart-card-title h4">Top 10 rachetés</div>
+              <div class="icon">
+                <img src="./public/rachete.png" alt="top10" />
+              </div>
+            </div>
+
+            <div class="chart-card-xls-graph"></div>
+
+            <div class="chart-card-xls-info"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Machine Learning -->
+    <div class="title-ml" id="section-ml">
+      <div class="section-header">
+        <p class="h1">Machine Learning</p>
+        <p class="description">
+          Modèles entraînés
+          <span class="description">XGBoost | LinearSVC</span>
+        </p>
+      </div>
+
+      <!-- Barre filtres ML (.js) -->
+
+      <!-- Prédictions -->
+      <div class="predictions-ml" id="predictions-ml">
+        <p class="indicator">Prédictions</p>
+      </div>
+
+      <div class="chart-container">
+        <!-- Prédiction 1 Produit suceptibles réachat -->
+        <div class="chart-card-xls" id="pred-rachetes">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <p class="chart-card-title h4">Produits susceptibles au rachat</p>
+            </div>
+            <div class="chart-card-xls-graph"></div>
+            <div class="chart-card-xls-info"></div>
+          </div>
+        </div>
+
+        <!-- Prédiction 2 Produit suceptible par jour -->
+        <div class="chart-card-xls" id="pred-par-jour">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <p class="chart-card-title h4">
+                Top 3 produits prédits au rachat / j
+              </p>
+            </div>
+            <div class="chart-card-xls-graph"></div>
+            <div class="chart-card-xls-info">
+              <p class="description">
+                Produits avec la plus haute probabilité de rachat prédite par
+                <strong>XGBoost</strong>
+                pour chaque jour de la semaine.<br />
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br /><br /><br /><br />
+      <!-- Résultats modèles -->
+      <div class="resultats-ml">
+        <p class="indicator">Résultats des modèles</p>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-card-mls" id="ml-scores">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <p class="chart-card-title h4">Comparatif XGBoostv | LinearSVC</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card-xls" id="ml-roc">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <p class="chart-card-title h4">Courbe ROC</p>
+            </div>
+            <div class="chart-card-xls-graph"></div>
+            <div class="chart-card-xls-info"></div>
+          </div>
+        </div>
+
+        <div class="chart-card-xls" id="ml-features">
+          <div class="chart-card-wrapper">
+            <div class="title-icon">
+              <p class="chart-card-title h4">Importance des Features XGBoost</p>
+            </div>
+            <div class="chart-card-xls-graph"></div>
+            <div class="chart-card-xls-info"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <footer>
+    <div class="label">WARIBANA @2026</div>
+  </footer>
+</html>
